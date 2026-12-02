@@ -1,12 +1,26 @@
 # AI-Based Recipe Instruction Framework
 
-Evaluation utilities for a project exploring audio transcription, recipe ingredient extraction, and recipe question answering.
+A Python evaluation toolkit for exploring speech-to-text transcription, structured recipe extraction, and recipe question answering.
 
-## Project status
+[Setup guide](docs/SETUP.md) · [Evaluation reference](docs/EVALUATION.md) · [Contributing](CONTRIBUTING.md)
 
-This checkout contains **an evaluation script, not a runnable cooking assistant**. The imported application module (`final_pro.py`), model configuration, sample audio, and reference datasets are absent. No benchmark results are published. Voice interaction and instruction generation are project goals whose implementations cannot be verified here.
+## Overview
 
-The original Python file is preserved unchanged. See [evaluation notes](docs/EVALUATION.md) for known execution issues before attempting a run.
+The broader project explores how spoken cooking content can support structured recipes and conversational assistance. This public repository currently focuses on the evaluation layer: comparing transcriptions against reference text, measuring ingredient extraction, and checking expected answer phrases.
+
+## Evaluation areas
+
+| Area | Implemented evaluation approach |
+| --- | --- |
+| Audio transcription | Word error rate (WER) against a reference transcription |
+| Ingredient extraction | Set-based precision, recall, and F1 against reference ingredients |
+| Recipe questions | Case-insensitive expected-phrase matching in generated answers |
+
+These helpers support inspecting model outputs; they do not establish benchmark results or validate cooking advice. See the [metric definitions and limitations](docs/EVALUATION.md).
+
+## Current scope
+
+This is an evaluation-stage repository. Running the evaluations requires the original `final_pro.py` application module, its model configuration, and matching reference data, which are not included in this checkout. An interactive assistant demo is not yet available here. Existing execution issues and restoration requirements are documented in the [setup guide](docs/SETUP.md).
 
 ## Repository contents
 
